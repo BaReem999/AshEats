@@ -1,24 +1,32 @@
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.ArrayList;
 
 public class Order{
     private static final AtomicInteger idCounter = new AtomicInteger(0);
 
     private String orderId;
-    private boolean status;
+    private OrderStatus status;
     private double total;
     private String eatery;
     private String notes;
     String pre;
+    static ArrayList<Order> orderList = new ArrayList<>(); 
 
 
     public String getOrderId() {
         return orderId;
     }
-    public boolean isStatus() {
+    public OrderStatus getStatus() {
         return status;
     }
     public double getTotal() {
         return total;
+    }
+    public String getEatery() {
+        return eatery;
+    }
+    public String getNotes() {
+        return notes;
     }
 
     private void setPre(String eatery){
@@ -37,14 +45,26 @@ public class Order{
         this.pre = pre;
     }
 
-    
+    public void setStatus(OrderStatus status) {
+        this.status = status;
+    }
+
     public void addItem(){}
+
+    private double calculateTotal(double price, int quantity){
+        return price * quantity;
+    }
+
+    public Order(){
+    }
 
     public Order(String eatery, String notes){
         this.eatery = eatery;
         this.notes = notes;
         this.setPre(eatery);
-        this.orderId = pre + String.format("%04d", idCounter.incrementAndGet());
+        this.orderId = pre + String.format("%03d", idCounter.incrementAndGet());
+        this.status = OrderStatus.PENDING;
+        orderList.add(this);
     }
 
     public static void main(String[] args){
@@ -53,4 +73,113 @@ public class Order{
 
     }
     
+}
+
+class OrderProcessing extends Order{
+    static ArrayList<Order> akornoOrders = new ArrayList<>();
+    static ArrayList<Order> hallmarkOrders = new ArrayList<>();
+    static ArrayList<Order> munchiesOrders = new ArrayList<>();
+    static ArrayList<Order> grillOrders = new ArrayList<>();
+    static ArrayList<Order> perkishOrders = new ArrayList<>();
+    static ArrayList<Order> kingKeleweleOrders = new ArrayList<>();
+    static ArrayList<Order> eatHealthyOrders = new ArrayList<>();
+    static ArrayList<Order> highFiveOrders = new ArrayList<>();
+    static ArrayList<Order> cassaBellaOrders = new ArrayList<>();
+
+    public static void addOrder(Order order){
+        switch(order.getEatery().trim().toLowerCase()){
+            case "akorno" -> akornoOrders.add(order);
+            case "hallmark" -> hallmarkOrders.add(order);
+            case "munchies" -> munchiesOrders.add(order);
+            case "the grill" -> grillOrders.add(order);
+            case "perkish" -> perkishOrders.add(order);
+            case "king kelewele" -> kingKeleweleOrders.add(order);
+            case "eat healthy" -> eatHealthyOrders.add(order);
+            case "high five" -> highFiveOrders.add(order);
+            case "cassa bella" -> cassaBellaOrders.add(order);
+        }
+    }
+
+    private static void separateOrdersByEatery(){
+        for(Order order : orderList){
+            addOrder(order);
+        }
+    }
+
+    public static ArrayList<Order> getOrdersByEatery(String eatery){
+        return switch(eatery.trim().toLowerCase()){
+            case "akorno" -> akornoOrders;
+            case "hallmark" -> hallmarkOrders;
+            case "munchies" -> munchiesOrders;
+            case "the grill" -> grillOrders;
+            case "perkish" -> perkishOrders;
+            case "king kelewele" -> kingKeleweleOrders;
+            case "eat healthy" -> eatHealthyOrders;
+            case "high five" -> highFiveOrders;
+            case "cassa bella" -> cassaBellaOrders;
+            default -> new ArrayList<>();
+        };
+    }
+
+    public static void removeOrder(Order order){
+        switch(order.getEatery().trim().toLowerCase()){
+            case "akorno" -> akornoOrders.remove(order);
+            case "hallmark" -> hallmarkOrders.remove(order);
+            case "munchies" -> munchiesOrders.remove(order);
+            case "the grill" -> grillOrders.remove(order);
+            case "perkish" -> perkishOrders.remove(order);
+            case "king kelewele" -> kingKeleweleOrders.remove(order);
+            case "eat healthy" -> eatHealthyOrders.remove(order);
+            case "high five" -> highFiveOrders.remove(order);
+            case "cassa bella" -> cassaBellaOrders.remove(order);
+        }
+    }
+
+    public static void deleteOrder(String orderId){
+        for(Order order : orderList){
+            if(order.getOrderId().equals(orderId)){
+                removeOrder(order);
+                orderList.remove(order);
+                System.out.println("Order " + orderId + " has been deleted.");
+                return;
+            }
+        }
+        System.out.println("Order " + orderId + " not found.");
+    }
+
+    public static boolean cancelOrder(String orderId){
+        for(Order order : orderList){
+            if(order.getOrderId().equals(orderId)){
+                if(order.getStatus() != OrderStatus.PICKED_UP && order.getStatus() != OrderStatus.CANCELLED){
+                    order.setStatus(OrderStatus.CANCELLED);
+                    removeOrder(order);
+                    System.out.println("Order " + orderId + " has been cancelled.");
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean updateStatus(String id, OrderStatus newStatus){
+        for(Order order : orderList){
+            if(order.getOrderId().equals(id)){
+                order.setStatus(newStatus);
+                System.out.println("Order " + id + " status updated to " + newStatus);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void searchOrder(String orderId){
+        for(Order order : orderList){
+            if(order.getOrderId().equals(orderId)){
+                System.out.println("Order found: " + order.getOrderId() + ",\nStatus: " + order.getStatus() + ",\nTotal: " + order.getTotal() + ",\nEatery: " + order.getEatery() + ",\nNotes: " + order.getNotes());
+                return;
+            }
+        }
+        System.out.println("Order " + orderId + " not found.");
+    }
+
 }
