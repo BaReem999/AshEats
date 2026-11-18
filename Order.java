@@ -21,15 +21,14 @@ public class Order{
         return total;
     }
 
-    
+
     
     public void addItem(){}
 
     public Order(String eatery){
         this.eatery = eatery;
-        
 
-        this.orderId = 
+        this.orderId = "ORD" + String.format("%04d", idCounter.incrementAndGet());
     }
     
 }
