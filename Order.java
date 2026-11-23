@@ -1,16 +1,22 @@
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.ArrayList;
+import java.util.HashMap;
 
-public class Order{
-    private static final AtomicInteger idCounter = new AtomicInteger(0);
+public class Order extends Student{
 
     private String orderId;
     private OrderStatus status;
     private double total;
     private String eatery;
     private String notes;
-    String pre;
+    private String pre;
+
+    private ArrayList<Menu> item;
+    private ArrayList<Double> totals;
+    private HashMap<String, Integer> itemAdded;
+
     static ArrayList<Order> orderList = new ArrayList<>(); 
+    private static final AtomicInteger idCounter = new AtomicInteger(0);
 
 
     public String getOrderId() {
@@ -49,23 +55,36 @@ public class Order{
         this.status = status;
     }
 
-    public void addItem(){}
-
-    private double calculateTotal(double price, int quantity){
-        return price * quantity;
-    }
-
     public Order(){
     }
 
     public Order(String eatery, String notes){
+        item = new ArrayList<>();
+        totals = new ArrayList<>();
         this.eatery = eatery;
         this.notes = notes;
         this.setPre(eatery);
         this.orderId = pre + String.format("%03d", idCounter.incrementAndGet());
         this.status = OrderStatus.PENDING;
         orderList.add(this);
+        double grandTotal = 0;
+        for(double t : totals){
+            grandTotal += t;
+        }
     }
+
+    public void addItem(int menuItem, int qty){
+        itemAdded = new HashMap<>();
+        itemAdded.put(Menu.menuItems.get(menuItem).getContent(), qty);
+        item.add(Menu.menuItems.get(menuItem));
+        double price = Menu.menuItems.get(menuItem).getPrice();
+        totals.add(calculateTotal(price, qty));
+    }
+
+    private double calculateTotal(double price, int quantity){
+        return price * quantity;
+    }
+
 
     public static void main(String[] args){
         //For testing only.
