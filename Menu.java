@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class Menu extends Eatery {
     // This map keeps a simple record of all menu items created in the program.
     // HashMap<Integer, MenuItem> menuItems;
-    static ArrayList<MenuItem> menuList = new ArrayList<>();
+    private ArrayList<MenuItem> menuList;
     private static final AtomicInteger menuCounter = new AtomicInteger(0);
 
     private String menuId;
@@ -23,6 +23,7 @@ public class Menu extends Eatery {
     }
 
     public Menu(String menuId, boolean active, String content, String category, double price) {
+        menuList = new ArrayList<>();
         this.menuId = menuId;
         this.active = active;
         this.content = content;
@@ -37,6 +38,9 @@ public class Menu extends Eatery {
         }
     }
 
+    public ArrayList<MenuItem> getMenuItem(){
+        return menuList;
+    }
     public String getMenuId() {
         return menuId;
     }
@@ -77,6 +81,9 @@ public class Menu extends Eatery {
 
 class MenuItem {
 
+    private double price;
+    private String name;
+
     public double getPrice() {
         return price;
     }
@@ -84,11 +91,9 @@ class MenuItem {
     public String getName() {
         return name;
     }
-
-    private double price;
-    private String name;
     
-    public MenuItem(){
-
+    public MenuItem(String name, double price){
+        this.name = name;
+        this.price = price;
     }
 }

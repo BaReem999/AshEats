@@ -76,7 +76,7 @@ public class Order extends Student{
         itemAdded = new HashMap<>();
         if(menuItem > 0){
             if(qty > 0){
-                itemAdded.put(Menu.menuList.get(menuItem -1), qty);
+                itemAdded.put(eatery.getMenu().getMenuItem().get(menuItem-1), qty);
                 item.add(itemAdded);
             } else{
                 System.out.println("Invalid quantity.");

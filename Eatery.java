@@ -7,18 +7,23 @@ public class Eatery extends CentralEatsPlatform {
 
     private String name;
     private boolean menuChangesOften;
+    private Menu menu;
     private ArrayList<Menu> menuItems = new ArrayList<>();
 
     public Eatery() {
     }
 
     public Eatery(String name, boolean menuChangesOften) {
+        menu = new Menu();
         this.name = name;
         this.menuChangesOften = menuChangesOften;
     }
 
     public String getName() {
         return name;
+    }
+    public Menu getMenu(){
+        return menu;
     }
 
     public boolean menuChangesOften() {
