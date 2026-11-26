@@ -40,6 +40,7 @@ public class Payment {
         }
 
         paymentStatus = true;
+        System.out.println("Payment made.");
         return true;
     }
 
