@@ -1,7 +1,4 @@
 
-public class Payment extends Order{
-    
-}
 
 public class Payment {
     private String paymentMethod;
@@ -20,7 +17,7 @@ public class Payment {
     }
 
     public boolean paymentPlan(Student s) {
-        if (s == null || student == null) {
+        if (s == null) {
             return false;
         }
 
@@ -28,7 +25,7 @@ public class Payment {
             return false;
         }
 
-        if (s.getPlan() == null || s.getPlan().isEmpty()) {
+        if (s.getPin() == null || s.getPin().isEmpty()) {
             return false;
         }
 
