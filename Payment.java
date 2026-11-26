@@ -1,4 +1,4 @@
-
+import java.util.Scanner;
 
 public class Payment {
     private String paymentMethod;
@@ -6,6 +6,8 @@ public class Payment {
     private double amount;
     private Student student;
     private boolean paymentStatus;
+
+    Scanner input = new Scanner(System.in);
 
     public Payment(String paymentMethod, String referenceId,
                    double amount, Student student) {
@@ -16,16 +18,24 @@ public class Payment {
         this.paymentStatus = false;
     }
 
-    public boolean paymentPlan(Student s) {
+    public boolean paymentWithMealPlan(Student s) {
         if (s == null) {
             return false;
         }
 
-        if (!student.getId().equals(s.getId())) {
+        System.out.print("Enter your ID: ");
+        String id = input.nextLine();
+
+        if (!student.getId().equals(id)) {
+            System.out.println("Invalid ID.");
             return false;
         }
 
-        if (s.getPin() == null || s.getPin().isEmpty()) {
+        System.out.print("Enter your pin: ");
+        String pin = input.nextLine();
+
+        if (!s.getPin().equals(pin)) {
+            System.out.println("Invalid pin.");
             return false;
         }
 
