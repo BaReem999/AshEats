@@ -7,13 +7,15 @@ public class Order extends Student{
     private String orderId;
     private OrderStatus status;
     private double total;
-    private String eatery;
+    private Eatery eatery;
     private String notes;
     private String pre;
+    private Student student;
+    private double grandTotal;
 
-    private ArrayList<Menu> item;
+    private ArrayList<HashMap<MenuItem, Integer>> item;
     private ArrayList<Double> totals;
-    private HashMap<String, Integer> itemAdded;
+    private HashMap<MenuItem, Integer> itemAdded;
 
     static ArrayList<Order> orderList = new ArrayList<>(); 
     private static final AtomicInteger idCounter = new AtomicInteger(0);
@@ -28,15 +30,15 @@ public class Order extends Student{
     public double getTotal() {
         return total;
     }
-    public String getEatery() {
+    public Eatery getEatery() {
         return eatery;
     }
     public String getNotes() {
         return notes;
     }
 
-    private void setPre(String eatery){
-        String pre = switch(eatery.trim().toLowerCase()){
+    private void setPre(Eatery eatery){
+        String pre = switch(eatery.getName().trim().toLowerCase()){
             case "akorno" -> "AK";
             case "hallmark" -> "HA";
             case "munchies" -> "MU";
@@ -55,40 +57,51 @@ public class Order extends Student{
         this.status = status;
     }
 
-    public Order(){
-    }
+    public Order(){}
 
-    public Order(String eatery, String notes){
-        item = new ArrayList<>();
-        totals = new ArrayList<>();
+    public Order(Eatery eatery, String notes, Student student){
+        this.student = student;
+        this.item = new ArrayList<>();
+        this.totals = new ArrayList<>();
         this.eatery = eatery;
         this.notes = notes;
         this.setPre(eatery);
         this.orderId = pre + String.format("%03d", idCounter.incrementAndGet());
         this.status = OrderStatus.PENDING;
         orderList.add(this);
-        double grandTotal = 0;
-        for(double t : totals){
-            grandTotal += t;
-        }
+        
     }
 
     public void addItem(int menuItem, int qty){
         itemAdded = new HashMap<>();
-        itemAdded.put(Menu.menuItems.get(menuItem).getContent(), qty);
-        item.add(Menu.menuItems.get(menuItem));
-        double price = Menu.menuItems.get(menuItem).getPrice();
-        totals.add(calculateTotal(price, qty));
+        if(menuItem > 0){
+            if(qty > 0){
+                itemAdded.put(Menu.menuList.get(menuItem -1), qty);
+                item.add(itemAdded);
+            } else{
+                System.out.println("Invalid quantity.");
+            } 
+        } else{
+            System.out.println("Invalid menu item.");
+        }
     }
 
-    private double calculateTotal(double price, int quantity){
-        return price * quantity;
+    private void calculateTotal(){
+        this.totals = new ArrayList<>();
+        for(HashMap<MenuItem, Integer> map : item){
+            for(MenuItem key : map.keySet()){
+                totals.add(key.getPrice()*map.get(key));
+            }
+        }
+        for(double t : totals){
+            this.grandTotal += t;
+        }
     }
 
 
     public static void main(String[] args){
         //For testing only.
-        Order me = new Order("Akorno","Nothing to say" );
+        
 
     }
     
@@ -106,7 +119,7 @@ class OrderProcessing extends Order{
     static ArrayList<Order> cassaBellaOrders = new ArrayList<>();
 
     public static void addOrder(Order order){
-        switch(order.getEatery().trim().toLowerCase()){
+        switch(order.getEatery().getName().trim().toLowerCase()){
             case "akorno" -> akornoOrders.add(order);
             case "hallmark" -> hallmarkOrders.add(order);
             case "munchies" -> munchiesOrders.add(order);
@@ -125,8 +138,8 @@ class OrderProcessing extends Order{
         }
     }
 
-    public static ArrayList<Order> getOrdersByEatery(String eatery){
-        return switch(eatery.trim().toLowerCase()){
+    public static ArrayList<Order> getOrdersByEatery(Eatery eatery){
+        return switch(eatery.getName().trim().toLowerCase()){
             case "akorno" -> akornoOrders;
             case "hallmark" -> hallmarkOrders;
             case "munchies" -> munchiesOrders;
@@ -141,7 +154,7 @@ class OrderProcessing extends Order{
     }
 
     public static void removeOrder(Order order){
-        switch(order.getEatery().trim().toLowerCase()){
+        switch(order.getEatery().getName().trim().toLowerCase()){
             case "akorno" -> akornoOrders.remove(order);
             case "hallmark" -> hallmarkOrders.remove(order);
             case "munchies" -> munchiesOrders.remove(order);

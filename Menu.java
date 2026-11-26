@@ -1,9 +1,11 @@
 import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class Menu extends Eatery {
     // This map keeps a simple record of all menu items created in the program.
-    static HashMap<Integer, Menu> menuItems = new HashMap<>();
+    // HashMap<Integer, MenuItem> menuItems;
+    static ArrayList<MenuItem> menuList = new ArrayList<>();
     private static final AtomicInteger menuCounter = new AtomicInteger(0);
 
     private String menuId;
@@ -26,7 +28,13 @@ public class Menu extends Eatery {
         this.content = content;
         this.category = category;
         this.price = price;
-        menuItems.put(menuCounter.incrementAndGet(), this);
+        // menuItems.put(menuCounter.incrementAndGet(), this);
+    }
+
+    public void addMenuItem(MenuItem mI){
+        if(mI != null){
+            menuList.add(mI);
+        }
     }
 
     public String getMenuId() {
@@ -63,5 +71,24 @@ public class Menu extends Eatery {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+}
+
+
+class MenuItem {
+
+    public double getPrice() {
+        return price;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    private double price;
+    private String name;
+    
+    public MenuItem(){
+
     }
 }
