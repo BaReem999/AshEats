@@ -169,16 +169,12 @@ public class Student extends User {
         return order;
     }
 
-    /**
-     * Cancels an existing order by its ID.
-     */
+    
     public boolean cancelOrder(String orderId) {
         return OrderProcessing.cancelOrder(orderId);
     }
 
-    /**
-     * Looks up an existing order by its ID.
-     */
+    
     public void checkOrderStatus(String orderId) {
         OrderProcessing.searchOrder(orderId);
     }
