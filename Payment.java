@@ -1,5 +1,7 @@
 import java.util.Scanner;
 
+import app.Student;
+
 public class Payment {
     private String paymentMethod;
     private String referenceId;
