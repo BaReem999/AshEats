@@ -1,86 +1,48 @@
-import java.util.Scanner;
-
-import app.Student;
-
 public class Payment {
-    private String paymentMethod;
-    private String referenceId;
-    private double amount;
-    private Student student;
-    private boolean paymentStatus;
+    public enum Status { PENDING, COMPLETED, FAILED, REFUNDED }
 
-    Scanner input = new Scanner(System.in);
+    private static int counter = 0;
 
-    public Payment(String paymentMethod, String referenceId,
-                   double amount, Student student) {
-        this.paymentMethod = paymentMethod;
-        this.referenceId = referenceId;
-        this.amount = amount;
-        this.student = student;
-        this.paymentStatus = false;
+    private final String id;
+    private final Order order;
+    private final double amount;
+    private final PaymentMethod method;
+    private Status status = Status.PENDING;
+
+    public Payment(Order order, PaymentMethod method) {
+        this.id = "PAY" + (++counter);
+        this.order = order;
+        this.amount = order.calculateTotal();   // snapshot at payment time
+        this.method = method;
     }
 
-    public boolean paymentWithMealPlan(Student s) {
-        if (s == null) {
-            return false;
+    public boolean process() {
+        if (status != Status.PENDING) return false;   // prevents double-charging
+        boolean ok = method.charge(amount);
+        status = ok ? Status.COMPLETED : Status.FAILED;
+        if(ok){
+            order.setStatus(Order.Status.PAID);
         }
+        return ok;
+    }
 
-        System.out.print("Enter your ID: ");
-        String id = input.nextLine();
-
-        if (!student.getId().equals(id)) {
-            System.out.println("Invalid ID.");
-            return false;
+    public boolean refund() {
+        if (status != Status.COMPLETED) return false;
+        if(method instanceof MealPlan){
+            ((MealPlan)method).getStudent().addToBalance(amount);
         }
-
-        System.out.print("Enter your pin: ");
-        String pin = input.nextLine();
-
-        if (!s.getPin().equals(pin)) {
-            System.out.println("Invalid pin.");
-            return false;
-        }
-
-        paymentStatus = true;
-        System.out.println("Payment made.");
+        status = Status.REFUNDED;
         return true;
     }
 
-    public boolean authorize() {
-        return amount > 0
-                && referenceId != null
-                && !referenceId.isBlank()
-                && paymentMethod != null
-                && !paymentMethod.isBlank();
-    }
+    public String getId() { return id; }
+    public double getAmount() { return amount; }
+    public Status getStatus() { return status; }
+    public PaymentMethod getMethod() { return method; }
 
-    public void capture() {
-        if (authorize()) {
-            paymentStatus = true;
-        }
-    }
-
-    public void refund() {
-        paymentStatus = false;
-    }
-
-    public String getPaymentMethod() {
-        return paymentMethod;
-    }
-
-    public String getReferenceId() {
-        return referenceId;
-    }
-
-    public double getAmount() {
-        return amount;
-    }
-
-    public Student getStudent() {
-        return student;
-    }
-
-    public boolean isPaymentStatus() {
-        return paymentStatus;
-    }
+    // Names from the earlier Payment class, kept so other code that uses them still compiles
+    public String getReferenceId() { return id; }
+    public String getPaymentMethod() { return method.getName(); }
+    public Student getStudent() { return order.getStudent(); }
+    public boolean isPaymentStatus() { return status == Status.COMPLETED; }
 }

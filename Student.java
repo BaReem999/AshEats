@@ -3,6 +3,22 @@ import java.util.Scanner;
 
 public class Student extends User {
 
+    private double mealPlanBalance = 100;
+
+    public void resetBalance(){
+        mealPlanBalance = 100;
+    }
+
+    public void subtractFromBalance(double amt){
+        this.mealPlanBalance -= amt;
+    }
+    public void addToBalance(double amt){
+        this.mealPlanBalance += amt;
+    }
+
+    public double getBalance(){
+        return mealPlanBalance;
+    }
     private ArrayList<Order> orderHistory;
 
 
@@ -96,16 +112,16 @@ public class Student extends User {
 
     // ── Ordering ──
 
-    
+    // Shows the menu, asks for notes, then hands over to Order.placeOrder,
+    // which handles the cart, payment and adding to orderHistory.
     public Order placeOrder(Eatery eatery, Scanner scanner) {
-        // Show the menu so the student knows what's available
-        eatery.showMenu();
-
-        ArrayList<MenuItem> menuItems = eatery.getMenu().getMenuItem();
-        if (menuItems == null || menuItems.isEmpty()) {
+        if (eatery.getMenu().getEntireMenuList().isEmpty()) {
             System.out.println("This eatery has no menu items available.");
             return null;
         }
+
+        // Show the menu so the student knows what's available
+        eatery.showMenu();
 
         System.out.print("Any special notes for your order? (press Enter to skip): ");
         String notes = scanner.nextLine().trim();
@@ -113,55 +129,13 @@ public class Student extends User {
             notes = "None";
         }
 
-        // Create the order
-        Order order = new Order(eatery, notes, this);
-
-        boolean ordering = true;
-        while (ordering) {
-            System.out.print("\nEnter menu item number to add (or 0 to finalize order): ");
-            int itemNumber;
-            try {
-                itemNumber = Integer.parseInt(scanner.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid number.");
-                continue;
-            }
-
-            if (itemNumber == 0) {
-                ordering = false;
-                continue;
-            }
-
-            if (itemNumber < 0 || itemNumber > menuItems.size()) {
-                System.out.println("Invalid item number. Please choose between 1 and " + menuItems.size() + ".");
-                continue;
-            }
-
-            System.out.print("Enter quantity: ");
-            int qty;
-            try {
-                qty = Integer.parseInt(scanner.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid quantity.");
-                continue;
-            }
-
-            if (qty <= 0) {
-                System.out.println("Quantity must be at least 1.");
-                continue;
-            }
-
-            // Add the item to the order
-            order.addItem(itemNumber, qty);
-            MenuItem addedItem = menuItems.get(itemNumber - 1);
-            System.out.printf("Added %dx %s (GHS %.2f each) to your order.%n",
-                    qty, addedItem.getName(), addedItem.getPrice());
+        Order order = Order.placeOrder(this, eatery, notes);
+        if (order == null) {
+            return null;   // cancelled or never paid for
         }
 
-        // Finalize
-        orderHistory.add(order);
         System.out.println("\n── Order Finalized ──");
-        System.out.println("Order ID: " + order.getOrderId());
+        System.out.println("Order ID: " + order.getId());
         System.out.println("Status:   " + order.getStatus());
         System.out.println("Eatery:   " + eatery.getName());
         System.out.println("Notes:    " + order.getNotes());
@@ -171,7 +145,13 @@ public class Student extends User {
 
     
     public boolean cancelOrder(String orderId) {
-        return OrderProcessing.cancelOrder(orderId);
+        for (Order o : orderHistory) {
+            if (o.getId().equals(orderId)) {
+                return o.cancel();
+            }
+        }
+        System.out.println("Order not found in your history.");
+        return false;
     }
 
     

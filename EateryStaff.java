@@ -1,7 +1,6 @@
 public class EateryStaff extends User {
 
     private Eatery eatery;
-
     
     public EateryStaff() {
     }
@@ -76,18 +75,30 @@ public class EateryStaff extends User {
 
     // ── Menu Item Management ──
 
-    public void addMenuItem(String menuId, String content, String category, double price) {
-        Menu item = new Menu(menuId, true, content, category, price);
-        eatery.addMenuItem(item);
-        System.out.println(getName() + " added \"" + content + "\" to the menu.");
+    public void addMenuItem() {
+        if (eatery == null) {
+            System.out.println("You are not assigned to an eatery.");
+            return;
+        }
+        int before = eatery.getMenu().getEntireMenuList().size();
+        eatery.getMenu().addMenuItem();
+        int after = eatery.getMenu().getEntireMenuList().size();
+        if (after > before) {
+            MenuItem added = eatery.getMenu().getEntireMenuList().get(after - 1);
+            System.out.println(getName() + " added \"" + added.getName() + "\" to the menu.");
+        }
     }
 
-   
+
     public boolean removeMenuItem(int itemNumber) {
-        Menu item = eatery.getMenuItemByNumber(itemNumber);
+        if (eatery == null) {
+            System.out.println("You are not assigned to an eatery.");
+            return false;
+        }
+        MenuItem item = eatery.getMenuItemByNumber(itemNumber);
         if (item != null) {
-            eatery.getMenuItems().remove(item);
-            System.out.println(getName() + " removed \"" + item.getContent() + "\" from the menu.");
+            eatery.getMenu().getEntireMenuList().remove(item);
+            System.out.println(getName() + " removed \"" + item.getName() + "\" from the menu.");
             return true;
         }
         System.out.println("Item number " + itemNumber + " not found on the menu.");
@@ -98,12 +109,20 @@ public class EateryStaff extends User {
 
     
     public boolean updateMenuItemPrice(int itemNumber, double newPrice) {
-        Menu item = eatery.getMenuItemByNumber(itemNumber);
+        if (eatery == null) {
+            System.out.println("You are not assigned to an eatery.");
+            return false;
+        }
+        if (newPrice <= 0) {
+            System.out.println("Price must be greater than zero.");
+            return false;
+        }
+        MenuItem item = eatery.getMenuItemByNumber(itemNumber);
         if (item != null) {
             double oldPrice = item.getPrice();
             item.setPrice(newPrice);
             System.out.printf("%s updated \"%s\" price: GHS %.2f -> GHS %.2f%n",
-                    getName(), item.getContent(), oldPrice, newPrice);
+                    getName(), item.getName(), oldPrice, newPrice);
             return true;
         }
         System.out.println("Item number " + itemNumber + " not found on the menu.");
@@ -112,11 +131,15 @@ public class EateryStaff extends User {
 
     // ── Menu Item Activation ──
     public boolean toggleMenuItemActive(int itemNumber) {
-        Menu item = eatery.getMenuItemByNumber(itemNumber);
+        if (eatery == null) {
+            System.out.println("You are not assigned to an eatery.");
+            return false;
+        }
+        MenuItem item = eatery.getMenuItemByNumber(itemNumber);
         if (item != null) {
             item.setActive(!item.isActive());
             String status = item.isActive() ? "active" : "inactive";
-            System.out.println(getName() + " set \"" + item.getContent() + "\" to " + status + ".");
+            System.out.println(getName() + " set \"" + item.getName() + "\" to " + status + ".");
             return true;
         }
         System.out.println("Item number " + itemNumber + " not found on the menu.");

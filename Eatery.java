@@ -1,22 +1,22 @@
 import java.util.ArrayList;
 
 public class Eatery extends CentralEatsPlatform {
-    static final String[] MENU_CATEGORIES = {
-        "Meals", "Snacks", "Sides", "Drinks", "Desserts", "Other"
-    };
 
     private String name;
-    private boolean menuChangesOften;
+    private String phoneNo;
     private Menu menu;
-    private ArrayList<Menu> menuItems = new ArrayList<>();
+    private ArrayList<Order> orderList;
+    public static final ArrayList<Eatery> EATERIES_LIST = new ArrayList<>();
 
     public Eatery() {
     }
 
-    public Eatery(String name, boolean menuChangesOften) {
-        menu = new Menu();
+    public Eatery(String name, String phoneNo) {
         this.name = name;
-        this.menuChangesOften = menuChangesOften;
+        this.phoneNo = phoneNo;
+        this.menu = new Menu();
+        this.orderList = new ArrayList<>();
+        EATERIES_LIST.add(this);
     }
 
     public String getName() {
@@ -25,68 +25,68 @@ public class Eatery extends CentralEatsPlatform {
     public Menu getMenu(){
         return menu;
     }
-
-    public boolean menuChangesOften() {
-        return menuChangesOften;
+    public String getPhoneNo() {
+        return phoneNo;
     }
 
-    public ArrayList<Menu> getMenuItems() {
-        return menuItems;
+    public ArrayList<Order> getOrderList() {
+        return orderList;
     }
 
-    public void addMenuItem(Menu item) {
-        menuItems.add(item);
+    // Used by Student.placeOrder and EateryStaff
+    public void showMenu(){
+        menu.showMenu();
     }
 
-    public void showMenu() {
-        System.out.println("\nMenu for " + name + ":");
-        if (menuChangesOften) {
-            System.out.println("This eatery's menu changes often.");
+    // Menu numbers start at 1 (as shown on the menu). Returns null if not found.
+    public MenuItem getMenuItemByNumber(int number){
+        if(number < 1 || number > menu.getEntireMenuList().size()){
+            return null;
         }
+        return menu.getMenuItem(number - 1);
+    }
 
-        if (menuItems.isEmpty()) {
-            System.out.println("No menu items have been added yet.");
+    protected void addOrder(Order o){
+        if(o != null){
+            orderList.add(o);
+        }
+    }
+
+    protected void removeOrder(Order o){
+        if(o != null){
+            orderList.remove(o);
+        }
+    }
+
+
+    public void showOrders() {
+        if (orderList.isEmpty()) {
+            System.out.println("No orders yet.");
             return;
         }
-
-        int itemNumber = 1;
-        for (String category : MENU_CATEGORIES) {
-            boolean categoryHasItems = false;
-            for (Menu item : menuItems) {
-                if (category.equals(item.getCategory())) {
-                    if (!categoryHasItems) {
-                        System.out.println("\n" + category + ":");
-                        categoryHasItems = true;
-                    }
-
-                    System.out.print(itemNumber + ". " + item.getContent());
-                    if (item.getPrice() >= 0) {
-                        System.out.printf(" (GHS %.2f)", item.getPrice());
-                    } else {
-                        System.out.print(" (Price not provided)");
-                    }
-                    if (!item.isActive()) {
-                        System.out.print(" [inactive]");
-                    }
-                    System.out.println();
-                    itemNumber++;
-                }
-            }
+        for (Order o : orderList) {
+            System.out.println(o.getId() + " - " + o.getStudent().getName() + " - GHS " + String.format("%.2f", o.calculateTotal()) + " - " + o.getStatus());
         }
     }
 
-    public Menu getMenuItemByNumber(int itemNumber) {
-        int currentNumber = 1;
-        for (String category : MENU_CATEGORIES) {
-            for (Menu item : menuItems) {
-                if (category.equals(item.getCategory())) {
-                    if (currentNumber == itemNumber) {
-                        return item;
-                    }
-                    currentNumber++;
+    public boolean updateOrderStatus(String orderId, Order.Status newStatus) {
+        for (Order o : orderList) {
+            if (o.getId().equals(orderId)) {
+                // Cancelling goes through cancel() so the refund happens
+                if (newStatus == Order.Status.CANCELLED) {
+                    return o.cancel();
+                }
+                try {
+                    o.setStatus(newStatus);
+                    return true;
+                } catch (IllegalStateException e) {
+                    System.out.println(e.getMessage());
+                    return false;
                 }
             }
         }
-        return null;
+        System.out.println("Order not found.");
+        return false;
     }
+   
 }
