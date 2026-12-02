@@ -113,36 +113,36 @@ class MenuItem {
 class main{
     public static void main(String[] args){
         List<MenuItem> food = new ArrayList<>();
-food.add(new MenuItem("Jollof Rice", 30.00));
-food.add(new MenuItem("Fried Rice", 30.00));
-food.add(new MenuItem("Chicken Wings", 30.00));
-food.add(new MenuItem("Potato Salad", 40.00));
-food.add(new MenuItem("Beef Burger", 30.00)); 
-food.add(new MenuItem("Chicken Burger", 30.00));
-food.add(new MenuItem("Chicken Sub", 30.00));
-food.add(new MenuItem("Chicken Sandwich", 30.00));
-food.add(new MenuItem("Tuna Sandwich", 30.00));
-food.add(new MenuItem("Egg Sandwich", 30.00));
+        food.add(new MenuItem("Jollof Rice", 30.00));
+        food.add(new MenuItem("Fried Rice", 30.00));
+        food.add(new MenuItem("Chicken Wings", 30.00));
+        food.add(new MenuItem("Potato Salad", 40.00));
+        food.add(new MenuItem("Beef Burger", 30.00)); 
+        food.add(new MenuItem("Chicken Burger", 30.00));
+        food.add(new MenuItem("Chicken Sub", 30.00));
+        food.add(new MenuItem("Chicken Sandwich", 30.00));
+        food.add(new MenuItem("Tuna Sandwich", 30.00));
+        food.add(new MenuItem("Egg Sandwich", 30.00));
 
-Eatery eatery = new Eatery("Hallmark", "0285938372");
-eatery.getMenu().addMenuItems(food);
+        Eatery eatery = new Eatery("Hallmark", "0285938372");
+        eatery.getMenu().addMenuItems(food);
 
-List<MenuItem> drinks = new ArrayList<>();
-drinks.add(new MenuItem("Water", 3.00));
-drinks.add(new MenuItem("Orange Juice", 12.00));
-drinks.add(new MenuItem("Coca-Cola", 10.00));
-drinks.add(new MenuItem("Fanta", 10.00));
-drinks.add(new MenuItem("Sprite", 10.00));
-drinks.add(new MenuItem("Ice tea", 15.00));
-drinks.add(new MenuItem("Mixed Berry Yogurt", 20.00));
-drinks.add(new MenuItem("Pineapple Yogurt", 20.00));
-drinks.add(new MenuItem("Iced Latter", 25.00));
-drinks.add(new MenuItem("Coffee", 20.00));
-drinks.add(new MenuItem("Hot Chocolate", 20.00));
-drinks.add(new MenuItem("Hot Tea", 15.00));
-drinks.add(new MenuItem("Banana Milkshake", 25.00));
-drinks.add(new MenuItem("Caramel Milkshake", 25.00));
+        List<MenuItem> drinks = new ArrayList<>();
+        drinks.add(new MenuItem("Water", 3.00));
+        drinks.add(new MenuItem("Orange Juice", 12.00));
+        drinks.add(new MenuItem("Coca-Cola", 10.00));
+        drinks.add(new MenuItem("Fanta", 10.00));
+        drinks.add(new MenuItem("Sprite", 10.00));
+        drinks.add(new MenuItem("Ice tea", 15.00));
+        drinks.add(new MenuItem("Mixed Berry Yogurt", 20.00));
+        drinks.add(new MenuItem("Pineapple Yogurt", 20.00));
+        drinks.add(new MenuItem("Iced Latter", 25.00));
+        drinks.add(new MenuItem("Coffee", 20.00));
+        drinks.add(new MenuItem("Hot Chocolate", 20.00));
+        drinks.add(new MenuItem("Hot Tea", 15.00));
+        drinks.add(new MenuItem("Banana Milkshake", 25.00));
+        drinks.add(new MenuItem("Caramel Milkshake", 25.00));
 
-eatery.getDrinkMenu().addMenuItems(drinks);
+        eatery.getDrinkMenu().addMenuItems(drinks);
     }
 }
