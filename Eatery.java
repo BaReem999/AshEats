@@ -5,6 +5,7 @@ public class Eatery extends CentralEatsPlatform {
     private String name;
     private String phoneNo;
     private Menu menu;
+    private Menu drinkMenu;
     private ArrayList<Order> orderList;
     public static final ArrayList<Eatery> EATERIES_LIST = new ArrayList<>();
 
@@ -15,6 +16,7 @@ public class Eatery extends CentralEatsPlatform {
         this.name = name;
         this.phoneNo = phoneNo;
         this.menu = new Menu();
+        this.drinkMenu = new Menu();
         this.orderList = new ArrayList<>();
         EATERIES_LIST.add(this);
     }
@@ -33,9 +35,17 @@ public class Eatery extends CentralEatsPlatform {
         return orderList;
     }
 
+    public Menu getDrinkMenu() {
+        return drinkMenu;
+    }
+
     // Used by Student.placeOrder and EateryStaff
     public void showMenu(){
         menu.showMenu();
+    }
+
+    public void showDrinkMenu() {
+        drinkMenu.showMenu();
     }
 
     // Menu numbers start at 1 (as shown on the menu). Returns null if not found.
@@ -88,5 +98,8 @@ public class Eatery extends CentralEatsPlatform {
         System.out.println("Order not found.");
         return false;
     }
-   
+    static {
+        Eatery hallmark = new Eatery("Hallmark Cafe", "");
+        hallmark.getMenu().addMenuItems(food);
+    }
 }

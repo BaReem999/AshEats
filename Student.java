@@ -159,6 +159,43 @@ public class Student extends User {
         OrderProcessing.searchOrder(orderId);
     }
 
+    public Order chooseEateryAndPlaceOrder(Scanner scanner) {
+        ArrayList<Eatery> eateries = Eatery.EATERIES_LIST;
+
+        if (eateries.isEmpty()) {
+            System.out.println("No eateries are available.");
+            return null;
+        }
+
+        while (true) {
+            System.out.println("\nChoose an eatery:");
+            for (int i = 0; i < eateries.size(); i++) {
+                System.out.println((i + 1) + ". " + eateries.get(i).getName());
+            }
+            System.out.println("0. Cancel");
+            System.out.print("Enter your choice: ");
+
+            String input = scanner.nextLine().trim();
+            int choice;
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number from the list.");
+                continue;
+            }
+
+            if (choice == 0) {
+                return null;
+            }
+            if (choice < 1 || choice > eateries.size()) {
+                System.out.println("That eatery number isn't on the list.");
+                continue;
+            }
+
+            return placeOrder(eateries.get(choice - 1), scanner);
+        }
+    }
+
     @Override
     public String toString() {
         return "Student{id='" + getId() + "', name='" + getName() + "', email='" + getEmail() + "'}";
