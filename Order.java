@@ -284,7 +284,6 @@ public class Order{
 class OrderItem {
     private final MenuItem item;
     private final int quantity;
-    private String notes;
 
     public OrderItem(MenuItem item, int quantity) {
         this.item = item;
@@ -323,12 +322,6 @@ class OrderProcessing extends Order{
             case "eat healthy" -> eatHealthyOrders.add(order);
             case "high five" -> highFiveOrders.add(order);
             case "cassa bella" -> cassaBellaOrders.add(order);
-        }
-    }
-
-    private static void separateOrdersByEatery(){
-        for(Order order : orderList){
-            addOrder(order);
         }
     }
 
