@@ -109,7 +109,10 @@ class MenuItem {
     }
 }
 
-List<MenuItem> food = new ArrayList<>();
+
+class main{
+    public static void main(String[] args){
+        List<MenuItem> food = new ArrayList<>();
 food.add(new MenuItem("Jollof Rice", 30.00));
 food.add(new MenuItem("Fried Rice", 30.00));
 food.add(new MenuItem("Chicken Wings", 30.00));
@@ -121,7 +124,7 @@ food.add(new MenuItem("Chicken Sandwich", 30.00));
 food.add(new MenuItem("Tuna Sandwich", 30.00));
 food.add(new MenuItem("Egg Sandwich", 30.00));
 
-
+Eatery eatery = new Eatery("Hallmark", "0285938372");
 eatery.getMenu().addMenuItems(food);
 
 List<MenuItem> drinks = new ArrayList<>();
@@ -141,3 +144,5 @@ drinks.add(new MenuItem("Banana Milkshake", 25.00));
 drinks.add(new MenuItem("Caramel Milkshake", 25.00));
 
 eatery.getDrinkMenu().addMenuItems(drinks);
+    }
+}
