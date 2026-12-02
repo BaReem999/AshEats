@@ -1,4 +1,4 @@
-import java.util.Scanner;
+
 
 public abstract class User extends CentralEatsPlatform {
 
@@ -23,7 +23,7 @@ public abstract class User extends CentralEatsPlatform {
 
     // ── Role selection & login ──
 
-    public static User login(Scanner scanner) {
+    public static User login() {
         System.out.println("=============================================");
         System.out.println("         AshEats Login Portal");
         System.out.println("==============================================");
@@ -31,33 +31,33 @@ public abstract class User extends CentralEatsPlatform {
         System.out.println("2. Eatery Staff");
         System.out.print("Select your role (1 or 2): ");
 
-        String choice = scanner.nextLine().trim();
+        String choice = Input.readLine();
 
         switch (choice) {
             case "1":
-                return loginAsStudent(scanner);
+                return loginAsStudent();
             case "2":
-                return loginAsEateryStaff(scanner);
+                return loginAsEateryStaff();
             default:
                 System.out.println("Invalid choice.");
                 return null;
         }
     }
 
-    private static User loginAsStudent(Scanner scanner) {
+    private static User loginAsStudent() {
         System.out.println("\n Student Verification ");
 
         System.out.print("Enter your Student ID (8 digits): ");
-        String id = scanner.nextLine().trim();
+        String id = Input.readLine();
 
         System.out.print("Enter your email (firstname.surname@ashesi.edu.gh): ");
-        String email = scanner.nextLine().trim();
+        String email = Input.readLine();
 
         System.out.print("Enter your name: ");
-        String name = scanner.nextLine().trim();
+        String name = Input.readLine();
 
         System.out.print("Create a PIN: ");
-        String pin = scanner.nextLine().trim();
+        String pin = Input.readLine();
 
         Student student = new Student(id, pin, name, email);
 
@@ -70,20 +70,20 @@ public abstract class User extends CentralEatsPlatform {
         }
     }
 
-    private static User loginAsEateryStaff(Scanner scanner) {
+    private static User loginAsEateryStaff() {
         System.out.println("\n Eatery Staff Verification");
 
         System.out.print("Enter your Staff ID (ES-XXXXX): ");
-        String id = scanner.nextLine().trim();
+        String id = Input.readLine();
 
         System.out.print("Enter your email (firstname.surname@ashesi.staff.gh): ");
-        String email = scanner.nextLine().trim();
+        String email = Input.readLine();
 
         System.out.print("Enter your name: ");
-        String name = scanner.nextLine().trim();
+        String name = Input.readLine();
 
         System.out.print("Create a PIN: ");
-        String pin = scanner.nextLine().trim();
+        String pin = Input.readLine();
 
         EateryStaff staff = new EateryStaff(id, pin, name, email, null);
 

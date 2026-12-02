@@ -20,7 +20,7 @@ public class CentralEatsPlatform {
                 continue;
             }
 
-            User user = User.login(Input.SCANNER);
+            User user = User.login();
 
             if (user instanceof Student) {
                 runStudentMenu((Student) user);
