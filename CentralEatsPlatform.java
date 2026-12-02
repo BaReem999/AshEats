@@ -1,6 +1,108 @@
+public class CentralEatsPlatform {
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\n=============================================");
+            System.out.println("               AshEats Platform");
+            System.out.println("=============================================");
+            System.out.println("1. Log in");
+            System.out.println("0. Exit");
+            System.out.print("Choose an option: ");
 
-public class CentralEatsPlatform{
+            int choice = Input.readInt();
 
-    
+            if (choice == 0) {
+                System.out.println("Goodbye.");
+                return;
+            }
+
+            if (choice != 1) {
+                System.out.println("Please choose 1 or 0.");
+                continue;
+            }
+
+            User user = User.login(Input.SCANNER);
+
+            if (user instanceof Student) {
+                runStudentMenu((Student) user);
+            } else if (user instanceof EateryStaff) {
+                runStaffMenu((EateryStaff) user);
+            }
+        }
+    }
+
+    private static void runStudentMenu(Student student) {
+        while (true) {
+            System.out.println("\n--- Student Menu ---");
+            System.out.println("1. Place an order");
+            System.out.println("2. Check order status");
+            System.out.println("3. Cancel an order");
+            System.out.println("0. Log out");
+            System.out.print("Choose an option: ");
+
+            switch (Input.readInt()) {
+                case 1 -> student.chooseEateryAndPlaceOrder(Input.SCANNER);
+                case 2 -> {
+                    System.out.print("Enter order ID: ");
+                    student.checkOrderStatus(Input.readLine());
+                }
+                case 3 -> {
+                    System.out.print("Enter order ID: ");
+                    student.cancelOrder(Input.readLine());
+                }
+                case 0 -> {
+                    return;
+                }
+                default -> System.out.println("Invalid option.");
+            }
+        }
+    }
+
+    private static void runStaffMenu(EateryStaff staff) {
+        if (staff.getEatery() == null && !Eatery.EATERIES_LIST.isEmpty()) {
+            staff.setEatery(Eatery.EATERIES_LIST.get(0));
+        }
+
+        while (true) {
+            System.out.println("\n--- Eatery Staff Menu ---");
+            System.out.println("1. Add menu item");
+            System.out.println("2. Remove menu item");
+            System.out.println("3. Update menu item price");
+            System.out.println("4. Activate/deactivate menu item");
+            System.out.println("5. View menu");
+            System.out.println("6. View eatery orders");
+            System.out.println("0. Log out");
+            System.out.print("Choose an option: ");
+
+            switch (Input.readInt()) {
+                case 1 -> staff.addMenuItem();
+                case 2 -> {
+                    System.out.print("Enter menu item number: ");
+                    staff.removeMenuItem(Input.readInt());
+                }
+                case 3 -> {
+                    System.out.print("Enter menu item number: ");
+                    int itemNumber = Input.readInt();
+                    System.out.print("Enter new price: ");
+                    staff.updateMenuItemPrice(itemNumber, Input.readDouble());
+                }
+                case 4 -> {
+                    System.out.print("Enter menu item number: ");
+                    staff.toggleMenuItemActive(Input.readInt());
+                }
+                case 5 -> {
+                    if (staff.getEatery() != null)
+                        staff.getEatery().showMenu();
+                }
+                case 6 -> {
+                    if (staff.getEatery() != null)
+                        staff.getEatery().showOrders();
+                }
+                case 0 -> {
+                    return;
+                }
+                default -> System.out.println("Invalid option.");
+            }
+        }
+    }
 }
 
