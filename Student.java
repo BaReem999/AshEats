@@ -114,7 +114,7 @@ public class Student extends User {
 
     // Shows the menu, asks for notes, then hands over to Order.placeOrder,
     // which handles the cart, payment and adding to orderHistory.
-    public Order placeOrder(Eatery eatery, Scanner scanner) {
+    public Order placeOrder(Eatery eatery) {
         if (eatery.getMenu().getEntireMenuList().isEmpty()) {
             System.out.println("This eatery has no menu items available.");
             return null;
@@ -124,7 +124,7 @@ public class Student extends User {
         eatery.showMenu();
 
         System.out.print("Any special notes for your order? (press Enter to skip): ");
-        String notes = scanner.nextLine().trim();
+        String notes = Input.readLine();
         if (notes.isEmpty()) {
             notes = "None";
         }
@@ -159,7 +159,7 @@ public class Student extends User {
         OrderProcessing.searchOrder(orderId);
     }
 
-    public Order chooseEateryAndPlaceOrder(Scanner scanner) {
+    public Order chooseEateryAndPlaceOrder() {
         ArrayList<Eatery> eateries = Eatery.EATERIES_LIST;
 
         if (eateries.isEmpty()) {
@@ -175,7 +175,7 @@ public class Student extends User {
             System.out.println("0. Cancel");
             System.out.print("Enter your choice: ");
 
-            String input = scanner.nextLine().trim();
+            String input = Input.readLine();
             int choice;
             try {
                 choice = Integer.parseInt(input);
@@ -192,7 +192,7 @@ public class Student extends User {
                 continue;
             }
 
-            return placeOrder(eateries.get(choice - 1), scanner);
+            return placeOrder(eateries.get(choice - 1));
         }
     }
 

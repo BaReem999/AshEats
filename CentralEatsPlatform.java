@@ -40,7 +40,7 @@ public class CentralEatsPlatform {
             System.out.print("Choose an option: ");
 
             switch (Input.readInt()) {
-                case 1 -> student.chooseEateryAndPlaceOrder(Input.SCANNER);
+                case 1 -> student.chooseEateryAndPlaceOrder();
                 case 2 -> {
                     System.out.print("Enter order ID: ");
                     student.checkOrderStatus(Input.readLine());
