@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
  
 public class Menu {
     private ArrayList<MenuItem> menuList;
@@ -55,6 +56,20 @@ public class Menu {
             System.out.println((i+1) + ".   " + m.getName() + " - GHS " + String.format("%.2f", m.getPrice()) + tag);
         }
     }
+ 
+    public void addMenuItems(List<MenuItem> items) {
+        if (items == null) {
+            System.out.println("Menu items cannot be null.");
+            return;
+        }
+        for (MenuItem item : items) {
+            if (item == null) {
+                System.out.println("Invalid menu item.");
+                continue;
+            }
+            addMenuItem(item.getName(), item.getPrice());
+        }
+    }
 }
  
  
@@ -93,4 +108,18 @@ class MenuItem {
         this.price = price;
     }
 }
- 
+
+List<MenuItem> defaults = new ArrayList<>();
+defaults.add(new MenuItem("Jollof Rice", 30.00));
+defaults.add(new MenuItem("Fried Rice", 30.00));
+defaults.add(new MenuItem("Chicken Wings", 30.00));
+defaults.add(new MenuItem("Potato Salad", 40.00));
+defaults.add(new MenuItem("Beef Burger", 30.00)); 
+defaults.add(new MenuItem("Chicken Burger", 30.00));
+defaults.add(new MenuItem("Chicken Sub", 30.00));
+defaults.add(new MenuItem("Chicken Sandwich", 30.00));
+defaults.add(new MenuItem("Tuna Sandwich", 30.00));
+defaults.add(new MenuItem("Egg Sandwich", 30.00));
+
+
+eatery.getMenu().addMenuItems(defaults);
