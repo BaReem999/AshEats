@@ -70,6 +70,7 @@ public class CentralEatsPlatform {
             System.out.println("4. Activate/deactivate menu item");
             System.out.println("5. View menu");
             System.out.println("6. View eatery orders");
+            System.out.println("7. Update Oder Status.");
             System.out.println("0. Log out");
             System.out.print("Choose an option: ");
 
@@ -96,6 +97,40 @@ public class CentralEatsPlatform {
                 case 6 -> {
                     if (staff.getEatery() != null)
                         staff.getEatery().showOrders();
+                }
+                case 7 -> {
+                    String stats;
+                    Order o = null;
+                    System.out.print("Enter Order ID: ");
+                    String id = Input.readLine();
+                    for(Order p : staff.getEatery().getOrderList()){
+                        if(p.getId().equalsIgnoreCase(id)){
+                            o = p; 
+                        }
+                    }
+                    if(o == null){
+                        System.out.println("Order not found.");
+                        break;
+                    }
+                    System.out.print("Enter new Status (Be specific e.g accepted, picked up...): ");
+                    stats = Input.readLine().toLowerCase();
+                    if(stats.contains("accepted")){
+                        staff.getEatery().updateOrderStatus(id, Order.Status.ACCEPTED);
+                    } else {
+                        if(stats.contains("preparing") || stats.contains("getting ready")){
+                            staff.getEatery().updateOrderStatus(id, Order.Status.PREPARING);
+                        } else{
+                            if(stats.contains("ready") || stats.contains("done")){
+                                staff.getEatery().updateOrderStatus(id, Order.Status.READY);
+                            } else{
+                                if(stats.contains("picked up") || stats.contains("delivered")){
+                                    staff.getEatery().updateOrderStatus(id, Order.Status.PICKED_UP);
+                                } else{
+                                    System.out.println("Status unrecognised.");
+                                }
+                            }
+                        }
+                    }
                 }
                 case 0 -> {
                     return;

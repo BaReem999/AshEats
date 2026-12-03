@@ -18,6 +18,7 @@ public class Order{
 
 
     private void setPre(Eatery eatery){
+        
         String pre = switch(eatery.getName().trim().toLowerCase()){
             case "akorno" -> "AK";
             case "hallmark" -> "HA";

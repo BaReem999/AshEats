@@ -110,7 +110,7 @@ class MenuItem {
 }
 
 
-class main{
+class mainLife{
     public static void main(String[] args){
         List<MenuItem> food = new ArrayList<>();
         food.add(new MenuItem("Jollof Rice", 30.00));
