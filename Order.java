@@ -18,20 +18,12 @@ public class Order{
 
 
     private void setPre(Eatery eatery){
-        
-        String pre = switch(eatery.getName().trim().toLowerCase()){
-            case "akorno" -> "AK";
-            case "hallmark" -> "HA";
-            case "munchies" -> "MU";
-            case "the grill" -> "TG";
-            case "perkish" -> "PE";
-            case "king kelewele" -> "KK";
-            case "eat healthy" -> "EH";
-            case "high five" -> "HF";
-            case "cassa bella" -> "CB";
-            default -> "ORD";
-        };
-        this.pre = pre;
+        if(eatery.getName().trim().lastIndexOf(' ') == -1){
+            this.pre = "" + eatery.getName().charAt(0)+ eatery.getName().charAt(1);
+        } else{
+            int index = eatery.getName().trim().lastIndexOf(' ') + 1;
+            this.pre = "" + eatery.getName().toUpperCase().charAt(0) + eatery.getName().toUpperCase().charAt(index);
+        }
     }
 
     public Order(){}
