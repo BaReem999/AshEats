@@ -99,35 +99,31 @@ public class CentralEatsPlatform {
                         staff.getEatery().showOrders();
                 }
                 case 7 -> {
-                    String stats;
-                    Order o = null;
-                    System.out.print("Enter Order ID: ");
-                    String id = Input.readLine();
-                    for(Order p : staff.getEatery().getOrderList()){
-                        if(p.getId().equalsIgnoreCase(id)){
-                            o = p; 
-                        }
-                    }
-                    if(o == null){
-                        System.out.println("Order not found.");
-                        break;
-                    }
-                    System.out.print("Enter new Status (Be specific e.g accepted, picked up...): ");
-                    stats = Input.readLine().toLowerCase();
-                    if(stats.contains("accepted")){
-                        staff.getEatery().updateOrderStatus(id, Order.Status.ACCEPTED);
+                    Eatery eatery = staff.getEatery();
+                    if (eatery == null) {
+                        System.out.println("You are not assigned to an eatery.");
                     } else {
-                        if(stats.contains("preparing") || stats.contains("getting ready")){
-                            staff.getEatery().updateOrderStatus(id, Order.Status.PREPARING);
-                        } else{
-                            if(stats.contains("ready") || stats.contains("done")){
-                                staff.getEatery().updateOrderStatus(id, Order.Status.READY);
-                            } else{
-                                if(stats.contains("picked up") || stats.contains("delivered")){
-                                    staff.getEatery().updateOrderStatus(id, Order.Status.PICKED_UP);
-                                } else{
-                                    System.out.println("Status unrecognised.");
-                                }
+                        System.out.print("Enter Order ID: ");
+                        String id = Input.readLine();
+
+                        Order o = null;
+                        for (Order p : eatery.getOrderList()) {
+                            if (p.getId().equalsIgnoreCase(id)) {
+                                o = p;
+                                break;               // stop searching once found
+                            }
+                        }
+
+                        if (o == null) {
+                            System.out.println("Order not found.");
+                        } else {
+                            System.out.print("Enter new status (e.g. accepted, preparing, ready, picked up, cancel): ");
+                            Order.Status newStatus = getNewStatus(Input.readLine());
+
+                            if (newStatus == null) {
+                                System.out.println("Status unrecognised.");
+                            } else if (eatery.updateOrderStatus(o.getId(), newStatus)) {   // o.getId(), not id
+                                System.out.println("Order " + o.getId() + " is now " + o.getStatus() + ".");
                             }
                         }
                     }
@@ -139,5 +135,20 @@ public class CentralEatsPlatform {
             }
         }
     }
+
+
+    private static Order.Status getNewStatus(String text) {
+    text = text.toLowerCase();
+    if (text.contains("cancel")) return Order.Status.CANCELLED;
+    if (text.contains("picked up") || text.contains("delivered") || text.contains("collected"))
+        return Order.Status.PICKED_UP;
+    if (text.contains("preparing") || text.contains("getting ready")) return Order.Status.PREPARING;
+    if (text.contains("accept")) return Order.Status.ACCEPTED;
+    if (text.contains("ready") || text.contains("done")) return Order.Status.READY;
+    return null;
 }
+}
+
+
+
 
