@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Eatery extends CentralEatsPlatform {
+public class Eatery{
 
     private String name;
     private String phoneNo;
