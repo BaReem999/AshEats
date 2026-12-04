@@ -1,6 +1,6 @@
 
 
-public abstract class User extends CentralEatsPlatform {
+public abstract class User{
 
     private String id;
     private String pin;
