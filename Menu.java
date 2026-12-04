@@ -15,6 +15,7 @@ public class Menu {
         System.out.print("Input the price: ");
         double price = Input.readDouble();
         addMenuItem(name, price);
+        System.out.println("Successful.");
     }
  
     // Non-interactive version (handy for setting up eateries in code)
@@ -24,7 +25,7 @@ public class Menu {
             return;
         }
         menuList.add(new MenuItem(name, price));
-        System.out.println("Successful.");
+        
     }
  
     public MenuItem getMenuItem(int num){
